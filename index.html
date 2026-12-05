@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1720" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/estilos.css" />
+  <title>Entrenamiento con el celular</title>
+</head>
+<body>
+  <header>
+    <h1>Entrenamiento</h1>
+    <span id="seguro" class="chip" title="Los sensores de movimiento y el micrófono exigen HTTPS o localhost">…</span>
+  </header>
+
+  <main>
+    <section id="vista-config" class="tarjeta">
+      <h2>Nueva sesión</h2>
+      <label>Actividad
+        <select id="modo">
+          <option value="tenis">Tenis (golpes)</option>
+          <option value="repeticiones">Repeticiones</option>
+          <option value="caminar_correr">Caminar / correr (GPS)</option>
+        </select>
+      </label>
+      <label id="fila-umbral">Umbral de golpe (m/s²)
+        <input id="umbral" type="number" step="0.5" min="8" max="40" value="16" inputmode="decimal" />
+        <small id="ayuda-umbral">Sin calibrar con datos reales: sube el número si cuenta golpes de más, bájalo si se le pasan.</small>
+      </label>
+      <fieldset>
+        <legend>Sensores</legend>
+        <label class="check"><input id="s-mov" type="checkbox" checked /> Movimiento (acelerómetro y giroscopio)</label>
+        <label class="check"><input id="s-gps" type="checkbox" checked /> GPS (distancia y ritmo)</label>
+        <label class="check"><input id="s-mic" type="checkbox" checked /> Micrófono (solo el nivel de ruido; no se graba audio)</label>
+      </fieldset>
+      <p class="aviso">Pon el celular en el brazo (brazalete o bolsillo de brazo) con la pantalla encendida. Al iniciar, el navegador pedirá permisos.</p>
+      <div class="botones">
+        <button id="btn-iniciar" class="primario" type="button">Iniciar</button>
+        <button id="btn-demo" class="secundario" type="button">Modo demo (simulado)</button>
+      </div>
+      <p id="msg-config" class="msg" role="status"></p>
+    </section>
+
+    <section id="vista-vivo" class="tarjeta" hidden>
+      <div class="cabecera-vivo">
+        <div><div class="etq">Tiempo</div><div id="v-tiempo" class="grande">00:00</div></div>
+        <div class="centro"><div id="v-etq-conteo" class="etq">Golpes</div><div id="v-conteo" class="enorme">0</div></div>
+        <div id="v-demo" class="chip alerta" hidden>DEMO</div>
+      </div>
+      <div class="rejilla">
+        <div><div class="etq">Tiempo activo</div><div id="v-activo" class="valor">00:00</div></div>
+        <div><div class="etq">Intensidad</div><div id="v-nivel" class="valor">—</div></div>
+        <div><div class="etq">Distancia</div><div id="v-dist" class="valor">—</div></div>
+        <div><div class="etq">Ritmo (min/km)</div><div id="v-ritmo" class="valor">—</div></div>
+        <div><div class="etq">Ruido (dBFS)</div><div id="v-mic" class="valor">—</div></div>
+        <div><div class="etq">Precisión GPS</div><div id="v-prec" class="valor">—</div></div>
+      </div>
+      <div class="etq">Aceleración (m/s²), últimos 30 s</div>
+      <canvas id="graf-acc" width="600" height="200"></canvas>
+      <div id="bloque-vel">
+        <div class="etq">Velocidad GPS (m/s), últimos 2 min</div>
+        <canvas id="graf-vel" width="600" height="90"></canvas>
+      </div>
+      <p id="msg-vivo" class="msg" role="status"></p>
+      <div class="botones"><button id="btn-detener" class="peligro" type="button">Detener y guardar</button></div>
+    </section>
+
+    <section id="vista-hist" class="tarjeta">
+      <div class="fila-titulo">
+        <h2>Sesiones guardadas</h2>
+        <button id="btn-csv-resumen" class="secundario chico" type="button">Exportar resumen CSV</button>
+      </div>
+      <p id="msg-hist" class="msg" role="status"></p>
+      <ul id="lista" class="lista"></ul>
+      <p id="vacio" class="aviso">Todavía no hay sesiones.</p>
+    </section>
+  </main>
+
+  <footer>
+    <small>Datos solo en este dispositivo (localStorage). Intensidad = nivel relativo, no calorías. v0.1</small>
+  </footer>
+
+  <script type="module" src="js/ui/app.js"></script>
+</body>
+</html>
