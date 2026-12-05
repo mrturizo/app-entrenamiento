@@ -1,0 +1,102 @@
+[
+  {
+    "prueba": "contexto seguro en localhost",
+    "ok": true,
+    "detalle": "Contexto seguro ✓"
+  },
+  {
+    "prueba": "tenis: conteo en vivo = golpes sembrados",
+    "ok": true,
+    "detalle": "8 de 8"
+  },
+  {
+    "prueba": "tenis: todos los sensores activos",
+    "ok": true,
+    "detalle": "{\"movimiento\": true, \"gps\": true, \"audio\": true}"
+  },
+  {
+    "prueba": "gráfica en vivo con puntos y marcas",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "prueba": "tiempo activo > 0",
+    "ok": true,
+    "detalle": "8 s"
+  },
+  {
+    "prueba": "guardado en localStorage",
+    "ok": true,
+    "detalle": "conteo=8 serie=26 filas"
+  },
+  {
+    "prueba": "micrófono: ve el tono fuerte (≥ -20 dBFS) y el silencio (< -45)",
+    "ok": true,
+    "detalle": "máx -13.42 dBFS, mín por segundo -57.77"
+  },
+  {
+    "prueba": "GPS (emulado, 3 m/s ≈ 24 s): distancia en rango",
+    "ok": true,
+    "detalle": "71.21 m (esperado ≈ 70)"
+  },
+  {
+    "prueba": "la sesión sigue tras recargar",
+    "ok": true,
+    "detalle": "8 golpes · 00:26 totales · 00:08 activos · 71 m · 5:54 min/km · intensidad Moderada"
+  },
+  {
+    "prueba": "CSV resumen: encabezado y 1 sesión",
+    "ok": true,
+    "detalle": "1 fila(s); conteo=8"
+  },
+  {
+    "prueba": "CSV serie: 1 fila por segundo",
+    "ok": true,
+    "detalle": "26 filas, duración 26.21 s"
+  },
+  {
+    "prueba": "CSV golpes: 8 filas",
+    "ok": true,
+    "detalle": "8"
+  },
+  {
+    "prueba": "repeticiones: conteo en vivo = 5",
+    "ok": true,
+    "detalle": "5"
+  },
+  {
+    "prueba": "sin eventos: avisa y no inventa datos",
+    "ok": true,
+    "detalle": "Sin datos de movimiento: ¿HTTPS? ¿permiso bloqueado? ¿computador sin acelerómetro?"
+  },
+  {
+    "prueba": "demo: marca DEMO visible y cuenta golpes",
+    "ok": true,
+    "detalle": "conteo=5"
+  },
+  {
+    "prueba": "borrador guardado a mitad de sesión",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "prueba": "tras cerrar a medias, la sesión se recupera",
+    "ok": true,
+    "detalle": "Tenis (golpes) (demo) (recuperada) · 5/12/2026, 2:50 a. m.; Tenis (golpes) · 5/12/2026, 2:50 a. m."
+  },
+  {
+    "prueba": "manifest.webmanifest sirve JSON válido",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "prueba": "service worker registrado",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "prueba": "sin errores de JavaScript en consola",
+    "ok": true,
+    "detalle": ""
+  }
+]

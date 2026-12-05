@@ -1,0 +1,11 @@
+{
+  "name": "app-entrenamiento-celular",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "App web (PWA) de entrenamiento y monitoreo con los sensores del celular. Sin dependencias.",
+  "scripts": {
+    "test": "node --test pruebas/*.test.js",
+    "servir": "python3 -m http.server 8080 --bind 127.0.0.1 --directory app"
+  }
+}
